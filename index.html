@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sky Chart Batch</title>
+<style>
+  :root { --page-w: 900px; --gap: 28px; }
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:#fff;color:#111}
+  main{max-width:var(--page-w);margin:32px auto;padding:0 16px}
+  .page{border:1px solid #fff;border-radius:12px;padding:24px;margin-bottom:var(--gap);box-shadow:0 6px 16px rgba(0,0,0,.04)}
+  .head{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+  .head img{display:block}
+  .logo{height:48px}
+  .title{height:100px;
+    width:auto}
+  h1{margin:12px 0 0;font-size:22px;font-weight:700}
+  .meta{margin-top:10px;font-size:14px;line-height:1.6;color:#333}
+  .chart{margin-top:16px;text-align:center}
+  .chart img{max-width:100%;height:auto;border:1px solid #ffffff;border-radius:10px}
+  .footer{margin-top:10px;font-size:12px;color:#666;display:flex;justify-content:space-between}
+  /* 인쇄(PDF) */
+  @media print{
+    body{background:#fff}
+    main{max-width:100%;margin:0;padding:0}
+    .page{break-inside:avoid;border:none;box-shadow:none;margin:0 0 20mm 0;padding:0}
+  }
+</style>
+</head>
+<body>
+<main id="root"></main>
+
+<script>
+// ====== 전역(모든 페이지 공통) 이미지 자원 ======
+const assets = {
+  logoImg: "logo.png",      // 좌측 상단 로고 이미지
+  titleImg: "title.png"     // 로고 옆에 들어갈 '제목 이미지' (텍스트 대신)
+};
+
+// ====== 레코드(페이지)별 데이터 ======
+const records = [
+  {
+    location: "SASA",
+    lat: "36° 30' N",
+    lon: "127° 30' E",
+    time: "2025 September 26, 19:00 (UTC +09:00)",
+    provider: "SASA 10th, yeomong0804@sasa.hs.kr",
+    chartImg: "skychart_36.52N_127.25E_20250926_1900.png" // 성도 이미지 파일
+  },
+  // 필요한 만큼 추가
+  // { location:"...", lat:"...", lon:"...", time:"...", provider:"...", chartImg:"..." }
+];
+
+// ====== 렌더링 ======
+const root = document.getElementById('root');
+
+for(const rec of records){
+  const page = document.createElement('section');
+  page.className = 'page';
+  page.innerHTML = `
+    <div class="head">
+      <img class="logo" src="${assets.logoImg}" alt="logo">
+      <img class="title" src="${assets.titleImg}" alt="title">
+    </div>
+    <div class="chart">
+      <img src="${rec.chartImg}" alt="sky chart for ${rec.time}">
+    </div>
+    <div class="meta">
+      Location: ${rec.location}<br>
+      Latitude: ${rec.lat}, Longitude: ${rec.lon}<br>
+      Time: ${rec.time}
+    </div>
+    <div class="footer">
+      <span>Made by: ${rec.provider}</span>
+    </div>
+  `;
+  root.appendChild(page);
+}
+</script>
+</body>
+</html>
